@@ -1,0 +1,11 @@
+{
+  "name": "lecc-feeds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11.0" },
+  "scripts": {
+    "test": "node --test",
+    "generate": "node src/generate.js"
+  }
+}

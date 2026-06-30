@@ -1,0 +1,26 @@
+[
+  {
+    "id": 101,
+    "name": "Lake Erie Wave Tee",
+    "description": "<p>Soft cotton tee.</p>",
+    "permalink": "https://staging.example.com/product/wave-tee",
+    "price": "24.99",
+    "regular_price": "24.99",
+    "sku": "LECC-WAVE-TEE-M",
+    "stock_status": "instock",
+    "images": [{ "src": "https://staging.example.com/img/wave-tee.jpg" }],
+    "categories": [{ "name": "Tees" }]
+  },
+  {
+    "id": 102,
+    "name": "Coastal Hoodie",
+    "description": "<p>Cozy.</p>",
+    "permalink": "https://staging.example.com/product/coastal-hoodie",
+    "price": "49.00",
+    "regular_price": "49.00",
+    "sku": "",
+    "stock_status": "outofstock",
+    "images": [],
+    "categories": [{ "name": "Hoodies" }]
+  }
+]

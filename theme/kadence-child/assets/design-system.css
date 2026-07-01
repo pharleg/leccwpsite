@@ -1,0 +1,41 @@
+:root {
+  --lecc-cream: #f5f1ea;
+  --lecc-navy: #2b3d52;
+  --lecc-coral: #c96b4a;
+  --lecc-teal: #2e6b5e;
+
+  /* Map onto Kadence global palette slots */
+  --global-palette1: var(--lecc-navy);
+  --global-palette2: var(--lecc-teal);
+  --global-palette3: var(--lecc-coral);
+  --global-palette9: var(--lecc-cream);
+
+  --lecc-font-heading: "Cormorant Garamond", Georgia, serif;
+  --lecc-font-body: "Jost", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--lecc-font-body);
+  color: var(--lecc-navy);
+  background-color: var(--lecc-cream);
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-title, .site-title {
+  font-family: var(--lecc-font-heading);
+  color: var(--lecc-navy);
+}
+
+a { color: var(--lecc-teal); }
+a:hover { color: var(--lecc-coral); }
+
+.button, button, .wp-block-button__link,
+.woocommerce a.button, .woocommerce button.button {
+  background-color: var(--lecc-coral);
+  border-color: var(--lecc-coral);
+  color: #fff;
+}
+.button:hover, .woocommerce a.button:hover {
+  background-color: var(--lecc-teal);
+  border-color: var(--lecc-teal);
+}

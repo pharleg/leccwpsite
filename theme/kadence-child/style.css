@@ -1,0 +1,14 @@
+/*
+Theme Name: LECC Kadence Child
+Theme URI: https://lakeerieclothing.com
+Description: Lake Erie Clothing Company child theme of Kadence. Carries brand design system.
+Author: Lake Erie Clothing Company
+Template: kadence
+Version: 0.1.0
+Text Domain: kadence-child
+*/
+
+/* Base brand application — details live in assets/design-system.css */
+body {
+  background-color: var(--lecc-cream, #f5f1ea);
+}

@@ -3,3 +3,4 @@ node_modules/
 feeds/output/
 *.log
 .DS_Store
+theme/dist/

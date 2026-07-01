@@ -1,9 +1,13 @@
-const REQUIRED = ['title', 'description', 'link', 'imageLink',
+const COMMON = ['id', 'title', 'description', 'link', 'imageLink',
   'availability', 'priceAmount', 'brand', 'condition'];
+const REQUIRED = {
+  google: COMMON,
+  meta: [...COMMON, 'retailerId'],
+};
 
 export function validateProduct(item, platform) {
   const errors = [];
-  for (const field of REQUIRED) {
+  for (const field of (REQUIRED[platform] ?? COMMON)) {
     const v = item[field];
     if (v == null || v === '') {
       errors.push({ field, platform, message: `${field} is required`, productId: item.id });

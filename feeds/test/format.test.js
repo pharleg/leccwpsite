@@ -21,3 +21,7 @@ test('formatPrice meta = integer cents string + currency', () => {
   assert.equal(formatPrice('14.99', 'USD', 'meta'), '1499 USD');
   assert.equal(formatPrice(14, 'USD', 'meta'), '1400 USD');
 });
+
+test('stripHtml decodes HTML entities', () => {
+  assert.equal(stripHtml('<p>Salt &amp; Pepper</p>'), 'Salt & Pepper');
+});

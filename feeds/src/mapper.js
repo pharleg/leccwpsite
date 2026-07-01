@@ -10,7 +10,7 @@ export function mapProduct(p, config) {
     link: p.permalink || '',
     imageLink: p.images?.[0]?.src || '',
     availability: p.stock_status === 'instock' ? 'in_stock' : 'out_of_stock',
-    priceAmount: p.price ?? p.regular_price ?? '',
+    priceAmount: p.price || p.regular_price || '',
     currency: config.currency,
     brand: p.brands?.[0]?.name || config.brandDefault,
     mpn: sku,

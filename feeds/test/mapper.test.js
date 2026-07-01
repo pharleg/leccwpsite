@@ -36,3 +36,9 @@ test('out of stock + empty sku + no image', () => {
   assert.equal(item.mpn, '');
   assert.equal(item.imageLink, '');
 });
+
+test('price fallback: empty price uses regular_price', () => {
+  const p = { id: 9, name: 'X', description: '', permalink: '', price: '', regular_price: '19.99', sku: 'S', stock_status: 'instock', images: [], categories: [] };
+  const item = mapProduct(p, config);
+  assert.equal(item.priceAmount, '19.99');
+});

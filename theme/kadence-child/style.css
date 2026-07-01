@@ -8,7 +8,4 @@ Version: 0.1.0
 Text Domain: kadence-child
 */
 
-/* Base brand application — details live in assets/design-system.css */
-body {
-  background-color: var(--lecc-cream, #f5f1ea);
-}
+/* Brand styling lives in assets/design-system.css (enqueued by functions.php). */

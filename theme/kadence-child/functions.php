@@ -39,7 +39,7 @@ function lecc_child_enqueue_assets() {
 	wp_enqueue_style(
 		'lecc-fonts',
 		'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap',
-		array(),
+		array( 'lecc-design-system' ),
 		null
 	);
 }
@@ -64,7 +64,7 @@ function lecc_child_organization_schema() {
 	}
 
 	echo '<script type="application/ld+json">'
-		. wp_json_encode( $data )
+		. wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG )
 		. '</script>' . "\n";
 }
 add_action( 'wp_head', 'lecc_child_organization_schema' );

@@ -1,0 +1,21 @@
+# Wix -> WooCommerce 301 redirects (fallback; Rank Math is primary)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^about\-us/?$ /about [R=301,L]
+RewriteRule ^the\-back\-bay\-club/?$ /back-bay-club [R=301,L]
+RewriteRule ^reviews\-collection\-page/?$ / [R=301,L]
+RewriteRule ^reviews\-thank\-you\-page/?$ / [R=301,L]
+RewriteRule ^blank/?$ / [R=301,L]
+RewriteRule ^category/new\-arrivals/?$ /product-category/new-arrivals [R=301,L]
+RewriteRule ^category/unisex\-clothing/?$ /product-category/unisex-clothing [R=301,L]
+RewriteRule ^category/fishing\-apparel/?$ /product-category/fishing-apparel [R=301,L]
+RewriteRule ^category/hoodies\-sweatshirts/?$ /product-category/hoodies-sweatshirts [R=301,L]
+RewriteRule ^category/t\-shirts\-tees/?$ /product-category/t-shirts-tees [R=301,L]
+RewriteRule ^category/womens\-clothing/?$ /product-category/womens-clothing [R=301,L]
+RewriteRule ^category/youth\-apparel/?$ /product-category/youth-apparel [R=301,L]
+RewriteRule ^category/customer\-favorites/?$ /product-category/customer-favorites [R=301,L]
+RewriteRule ^category/pirate\-fest\-2026/?$ /product-category/pirate-fest-2026 [R=301,L]
+RewriteRule ^category/ou\-rugby/?$ /product-category/ou-rugby [R=301,L]
+RewriteRule ^category/lake\-living/?$ /product-category/lake-living [R=301,L]
+RewriteRule ^category/lake\-erie\-clothing\-all\-products/?$ /product-category/all-products [R=301,L]
+</IfModule>

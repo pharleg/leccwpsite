@@ -52,18 +52,26 @@ WOO_HEADER = [
     "Attribute 2 name", "Attribute 2 value(s)", "Attribute 2 visible", "Attribute 2 global",
 ]
 
-def transform(in_path, out_path):
+def _norm_name(s):
+    import re
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+def transform(in_path, out_path, exclude_names=None):
+    exclude = set(_norm_name(n) for n in (exclude_names or []))
     rows = list(csv.DictReader(open(in_path, encoding="utf-8-sig")))
     groups = collections.OrderedDict()
     for r in rows:
         groups.setdefault(r["handle"], []).append(r)
 
     out_rows = []
-    stats = {"products": 0, "variable": 0, "simple": 0, "variations": 0, "with_images": 0}
+    stats = {"products": 0, "variable": 0, "simple": 0, "variations": 0, "with_images": 0, "skipped_existing": 0}
 
     for handle, grp in groups.items():
         prod = next((r for r in grp if r["fieldType"] == "PRODUCT"), None)
         if not prod:
+            continue
+        if exclude and _norm_name(prod["name"]) in exclude:
+            stats["skipped_existing"] += 1
             continue
         variants = [r for r in grp if r["fieldType"] == "VARIANT"]
         media = [media_url(r.get("media")) for r in grp if r["fieldType"] == "MEDIA"]
@@ -141,9 +149,16 @@ def transform(in_path, out_path):
     return stats, len(out_rows)
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        print("usage: python3 wix_to_woo.py <wix_export.csv> <out_woo.csv>", file=sys.stderr)
+    if len(sys.argv) not in (3, 4):
+        print("usage: python3 wix_to_woo.py <wix_export.csv> <out_woo.csv> [existing_woo.tsv]", file=sys.stderr)
         sys.exit(2)
-    stats, total = transform(sys.argv[1], sys.argv[2])
+    exclude = None
+    if len(sys.argv) == 4:
+        exclude = []
+        for line in open(sys.argv[3], encoding="utf-8"):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 2:
+                exclude.append(parts[1])  # product name
+    stats, total = transform(sys.argv[1], sys.argv[2], exclude_names=exclude)
     print(f"wrote {sys.argv[2]}: {total} rows")
     print("stats:", stats)

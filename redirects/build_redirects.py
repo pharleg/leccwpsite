@@ -13,7 +13,7 @@ Outputs (in redirects/):
 Product URLs are matched by NORMALIZED slug (never blind rewrite). Unmatched are reported.
 Usage: python3 build_redirects.py
 """
-import csv, os, re, sys
+import csv, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -38,8 +38,15 @@ WIX_CATEGORY_SLUGS = [
     "pirate-fest-2026", "ou-rugby", "lake-living", "lake-erie-clothing-all-products",
 ]
 
+# Wix product slug -> Woo product slug, for cases the normalized match can't resolve.
+PRODUCT_SLUG_OVERRIDE = {
+    "lake-erie-girls-stay-anchored-bow-anchor-graphic-fitted-tee":
+        "lake-erie-girls-stay-anchored-bow-anchor-fitted-teeback-bay-edit",
+}
+
 def norm(slug):
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", slug.lower())).strip("-")
+    s = unicodedata.normalize("NFKD", slug).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 
 def read_lines(path):
     if not os.path.exists(path):
@@ -74,7 +81,7 @@ def build():
         if not m:
             continue
         wix_slug = m.group(1)
-        woo_slug = woo_by_norm.get(norm(wix_slug))
+        woo_slug = PRODUCT_SLUG_OVERRIDE.get(wix_slug) or woo_by_norm.get(norm(wix_slug))
         if woo_slug:
             rows.append((url, f"/product/{woo_slug}", "product"))
             matched += 1

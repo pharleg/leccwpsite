@@ -143,3 +143,20 @@ a:hover { color: var(--lecc-coral); }
   cursor: pointer;
 }
 .lecc-bbc-signup button:hover { background: var(--lecc-coral); }
+
+/* ---- Header logo: "Lake Erie Clothing Co." with coral accent ----
+   Replaces the visible header title via pseudo-content; the real blogname
+   stays in the DOM (font-size:0) so document title / SEO are untouched. */
+.site-branding .site-title { font-size: 0 !important; line-height: 1.1; }
+.site-branding .site-title::before,
+.site-branding .site-title::after {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+.site-branding .site-title::before { content: "Lake Erie Clothing "; color: var(--lecc-navy); }
+.site-branding .site-title::after { content: "Co."; color: var(--lecc-coral); }
+
+/* ---- Hide internal migration tag on product pages ---- */
+.woocommerce div.product .product_meta .tagged_as { display: none; }

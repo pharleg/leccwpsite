@@ -42,6 +42,15 @@ function lecc_child_enqueue_assets() {
 		array( 'lecc-design-system' ),
 		null
 	);
+
+	// Klaviyo onsite script (renders embedded signup forms + onsite tracking).
+	wp_enqueue_script(
+		'klaviyo-onsite',
+		'https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SsY6E6',
+		array(),
+		null,
+		true
+	);
 }
 add_action( 'wp_enqueue_scripts', 'lecc_child_enqueue_assets' );
 

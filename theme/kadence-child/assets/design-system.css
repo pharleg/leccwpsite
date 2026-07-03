@@ -161,6 +161,16 @@ a:hover { color: var(--lecc-coral); }
 /* ---- Hide internal migration tag on product pages ---- */
 .woocommerce div.product .product_meta .tagged_as { display: none; }
 
+/* ---- Eyebrow rule (coral line beside section labels) ---- */
+.lecc-rule {
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--lecc-coral);
+  vertical-align: middle;
+  margin: 0 10px;
+}
+
 /* ---- Fox 8 "New Day Cleveland" feature strip (front page, under announcement) ---- */
 .lecc-fox8.strip { background: var(--lecc-navy); width: 100%; overflow: hidden; position: relative; }
 .lecc-fox8.strip::before {

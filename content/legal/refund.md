@@ -34,7 +34,7 @@ Claims for damaged, misprinted, or wrong items must be submitted **within 30 day
 
 ## How to Submit a Claim
 
-1. Email us at [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com) with the subject line: **Order Issue — [your order number]**
+1. Email us at [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com) with the subject line: **Order Issue — [your order number]**
 2. Include your order number, a description of the problem, and **clear photos** of the item showing the defect or damage.
 3. We will review your claim and respond within 2 business days.
 
@@ -69,4 +69,4 @@ Approved refunds are issued to the original payment method. Processing time afte
 
 ## Contact
 
-For any order issue, email [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com). Please include your order number in all correspondence.
+For any order issue, email [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com). Please include your order number in all correspondence.

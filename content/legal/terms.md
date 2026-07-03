@@ -107,7 +107,7 @@ These Terms are governed by the laws of the State of Ohio, without regard to its
 
 ## 12. Dispute Resolution
 
-Before initiating any formal legal action, you agree to contact us at [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com) to attempt to resolve the dispute informally. We will make a good-faith effort to resolve any issue within 30 days of receiving your notice.
+Before initiating any formal legal action, you agree to contact us at [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com) to attempt to resolve the dispute informally. We will make a good-faith effort to resolve any issue within 30 days of receiving your notice.
 
 ---
 
@@ -127,4 +127,4 @@ These Terms, along with our Privacy Policy, Shipping Policy, and Refund Policy, 
 
 Lake Erie Clothing Co.
 Avon, OH
-Email: [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com)
+Email: [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com)

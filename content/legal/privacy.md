@@ -112,7 +112,7 @@ Depending on where you live, you may have rights regarding your personal data, i
 - Request deletion of your data (subject to legal retention requirements)
 - Opt out of marketing communications at any time
 
-To exercise these rights, email us at [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com).
+To exercise these rights, email us at [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com).
 
 **California residents:** Under the California Consumer Privacy Act (CCPA), California residents have additional rights including the right to know what personal information is collected, the right to know whether personal information is sold or disclosed and to whom, the right to opt out of the sale of personal information (we do not sell personal information), and the right to non-discrimination for exercising CCPA rights.
 
@@ -142,4 +142,4 @@ For privacy-related questions or requests, contact us at:
 
 Lake Erie Clothing Co.
 Avon, OH
-Email: [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com)
+Email: [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com)

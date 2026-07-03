@@ -53,7 +53,7 @@ Orders ship via USPS, UPS, FedEx, or DHL depending on your location and the fulf
 
 You will receive a shipping confirmation email with a tracking number once your order ships. Tracking information may take 24–48 hours to update in the carrier's system after you receive this email.
 
-If you did not receive a tracking email, check your spam folder or contact us at [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com).
+If you did not receive a tracking email, check your spam folder or contact us at [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com).
 
 ---
 
@@ -78,7 +78,7 @@ If your tracking shows a package as delivered but you have not received it:
 1. Check with neighbors and any secure locations at your address.
 2. Wait 1–2 business days — carriers occasionally mark packages as delivered a day early.
 3. Contact your local post office or carrier with your tracking number.
-4. If the package cannot be located, contact us at [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com) and we will work with Printify to investigate.
+4. If the package cannot be located, contact us at [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com) and we will work with Printify to investigate.
 
 We are not responsible for packages lost due to an incorrect address provided at checkout.
 
@@ -86,4 +86,4 @@ We are not responsible for packages lost due to an incorrect address provided at
 
 ## Contact
 
-For shipping questions, email [hello@lakeerieclothing.com](mailto:hello@lakeerieclothing.com) with your order number.
+For shipping questions, email [customerservice@lakeerieclothing.com](mailto:customerservice@lakeerieclothing.com) with your order number.

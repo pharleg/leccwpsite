@@ -44,6 +44,11 @@ PRODUCT_SLUG_OVERRIDE = {
         "lake-erie-girls-stay-anchored-bow-anchor-fitted-teeback-bay-edit",
 }
 
+# Wix product slug -> arbitrary new path (product has no 1:1 Woo successor).
+PRODUCT_PATH_OVERRIDE = {
+    "unisex-heavy-blend-hooded-sweatshirt": "/product-category/hoodies-sweatshirts",
+}
+
 def norm(slug):
     s = unicodedata.normalize("NFKD", slug).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
@@ -81,6 +86,10 @@ def build():
         if not m:
             continue
         wix_slug = m.group(1)
+        if wix_slug in PRODUCT_PATH_OVERRIDE:
+            rows.append((url, PRODUCT_PATH_OVERRIDE[wix_slug], "product"))
+            matched += 1
+            continue
         woo_slug = PRODUCT_SLUG_OVERRIDE.get(wix_slug) or woo_by_norm.get(norm(wix_slug))
         if woo_slug:
             rows.append((url, f"/product/{woo_slug}", "product"))

@@ -4,3 +4,7 @@ feeds/output/
 *.log
 .DS_Store
 theme/dist/
+phase5/build/
+*.rvf
+*.rvf.lock
+ruvector.db

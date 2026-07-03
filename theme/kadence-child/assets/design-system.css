@@ -39,3 +39,67 @@ a:hover { color: var(--lecc-coral); }
   background-color: var(--lecc-teal);
   border-color: var(--lecc-teal);
 }
+
+/* ---- Announcement bar ---- */
+.lecc-announce {
+  background-color: var(--lecc-navy);
+  color: var(--lecc-cream);
+  text-align: center;
+  font-family: var(--lecc-font-body);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 9px 16px;
+}
+
+/* ---- Brand footer ---- */
+/* Hide Kadence's default footer rows; we render our own below. */
+#colophon .site-footer-row-container { display: none !important; }
+
+.lecc-footer {
+  background-color: var(--lecc-navy);
+  color: var(--lecc-cream);
+  padding: 64px 6vw 40px;
+  font-family: var(--lecc-font-body);
+}
+.lecc-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  gap: 40px;
+}
+.lecc-footer__logo {
+  font-family: var(--lecc-font-heading);
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.lecc-footer__brand p { font-size: 14px; line-height: 1.7; color: #cdd4dc; max-width: 320px; }
+.lecc-footer__col h4 {
+  font-family: var(--lecc-font-body);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9fb0c0;
+  margin: 0 0 18px;
+}
+.lecc-footer__col ul { list-style: none; margin: 0; padding: 0; }
+.lecc-footer__col li { margin-bottom: 12px; font-size: 14px; color: #cdd4dc; }
+.lecc-footer__col a { color: #e7ebf0; text-decoration: none; }
+.lecc-footer__col a:hover { color: var(--lecc-coral); }
+.lecc-footer__legal {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9fb0c0;
+}
+@media (max-width: 860px) {
+  .lecc-footer__inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 540px) {
+  .lecc-footer__inner { grid-template-columns: 1fr; }
+}

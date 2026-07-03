@@ -54,6 +54,44 @@ function lecc_child_announcement_bar() {
 add_action( 'kadence_before_wrapper', 'lecc_child_announcement_bar' );
 
 /**
+ * Fox 8 "New Day Cleveland" feature strip. Front page only, directly beneath
+ * the announcement bar. Styles live in design-system.css (scoped to .lecc-fox8).
+ */
+function lecc_child_fox8_bar() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	?>
+	<div class="lecc-fox8 strip">
+		<div class="strip-inner">
+			<div class="strip-left">
+				<div class="eyebrow">
+					<div class="eyebrow-line"></div>
+					<span class="eyebrow-text">Featured on Fox 8 New Day Cleveland</span>
+				</div>
+				<h2 class="headline">Lake Erie Clothing<br><em>on New Day Cleveland.</em></h2>
+				<p class="subtext">Niccole joined New Day Cleveland on Fox 8, where they spotlighted our Lake Erie clothing. We're grateful for the feature. Shop the looks online or find us at 2536 Stoney Ridge Road in Avon.</p>
+				<div class="actions">
+					<a class="btn-shop" href="/shop">Shop Now</a>
+					<a class="btn-watch" href="https://fox8.com/on-air/new-day-cleveland/" target="_blank" rel="noopener">
+						Watch the segment
+						<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</a>
+				</div>
+			</div>
+			<div class="strip-right">
+				<div class="video-container">
+					<iframe id="nxs-video-iframe-12" frameborder="0" allowfullscreen loading="lazy" src="https://redir1.fox8.com/nxs-video/vid-anvato-11813318/embed/?autoplay=0&amp;injected_via=embed&amp;post_id=3669843" rel="nofollow" title="Lake Erie Clothing on Fox 8 New Day Cleveland"></iframe>
+				</div>
+				<div class="fox8-badge">Fox 8 · New Day Cleveland</div>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'kadence_before_wrapper', 'lecc_child_fox8_bar', 11 );
+
+/**
  * Brand footer (navy, 4 columns) rendered into Kadence's footer hook.
  * Kadence's own default footer rows are hidden via design-system.css.
  */

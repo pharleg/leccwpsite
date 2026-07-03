@@ -113,3 +113,33 @@ a:hover { color: var(--lecc-coral); }
 @media (max-width: 540px) {
   .lecc-footer__inner { grid-template-columns: 1fr; }
 }
+
+/* ---- Back Bay Club signup (placeholder; wire to Klaviyo/MailPoet in Phase 3) ---- */
+.lecc-bbc-signup {
+  display: flex;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.lecc-bbc-signup input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid #cfc8ba;
+  border-right: none;
+  background: #fff;
+  font-family: var(--lecc-font-body);
+  font-size: 15px;
+  color: var(--lecc-navy);
+}
+.lecc-bbc-signup input:focus { outline: none; border-color: var(--lecc-navy); }
+.lecc-bbc-signup button {
+  background: var(--lecc-navy);
+  color: #fff;
+  border: none;
+  padding: 14px 26px;
+  font-family: var(--lecc-font-body);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lecc-bbc-signup button:hover { background: var(--lecc-coral); }

@@ -14,15 +14,25 @@
   --lecc-font-body: "Jost", system-ui, sans-serif;
 }
 
+/* Override Kadence's global typography vars so the brand fonts cascade natively. */
+:root, body {
+  --global-heading-font-family: "Cormorant Garamond", Georgia, serif;
+  --global-body-font-family: "Jost", system-ui, sans-serif;
+  --global-content-font-family: "Jost", system-ui, sans-serif;
+}
+
 body {
   font-family: var(--lecc-font-body);
   color: var(--lecc-navy);
   background-color: var(--lecc-cream);
 }
 
+/* Force the display serif on all headings (Kadence sets heading fonts with
+   higher specificity, so !important is required to win). */
 h1, h2, h3, h4, h5, h6,
-.entry-title, .site-title {
-  font-family: var(--lecc-font-heading);
+.wp-block-heading,
+.entry-title, .site-title, .site-branding a {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   color: var(--lecc-navy);
 }
 

@@ -51,10 +51,69 @@ function lecc_child_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'lecc_child_enqueue_assets' );
 
 /**
+ * Get a LECC editable setting (Customizer theme mod) with a default fallback.
+ */
+function lecc_opt( $key, $default = '' ) {
+	return get_theme_mod( $key, $default );
+}
+
+/**
+ * Register editable site-content controls in the Customizer, so the store owner
+ * can change the announcement/footer/Fox 8 text (and toggle sections) from
+ * Appearance -> Customize -> LECC Site Content, without editing code.
+ */
+function lecc_child_customize_register( $wp_customize ) {
+	$wp_customize->add_section( 'lecc_content', array(
+		'title'    => __( 'LECC Site Content', 'kadence-child' ),
+		'priority' => 30,
+	) );
+
+	$fields = array(
+		'lecc_announce_enable' => array( 'label' => 'Show announcement bar', 'type' => 'checkbox', 'default' => true ),
+		'lecc_announce_text'   => array( 'label' => 'Announcement bar text', 'type' => 'text', 'default' => 'Free shipping on orders over $50. Always.' ),
+		'lecc_fox8_enable'     => array( 'label' => 'Show Fox 8 feature strip (home page)', 'type' => 'checkbox', 'default' => true ),
+		'lecc_fox8_eyebrow'    => array( 'label' => 'Fox 8 eyebrow label', 'type' => 'text', 'default' => 'Featured on Fox 8 New Day Cleveland' ),
+		'lecc_fox8_subtext'    => array( 'label' => 'Fox 8 description', 'type' => 'textarea', 'default' => "Niccole joined New Day Cleveland on Fox 8, where they spotlighted our Lake Erie clothing. We're grateful for the feature. Shop the looks online or find us at 2536 Stoney Ridge Road in Avon." ),
+		'lecc_footer_tagline'  => array( 'label' => 'Footer tagline', 'type' => 'textarea', 'default' => 'Great Lakes lifestyle apparel designed and sold out of Avon, Ohio. Ships to all 50 states.' ),
+		'lecc_footer_email'    => array( 'label' => 'Footer contact email', 'type' => 'text', 'default' => 'customerservice@lakeerieclothing.com' ),
+		'lecc_footer_phone'    => array( 'label' => 'Footer contact phone', 'type' => 'text', 'default' => '(216) 435-0884' ),
+		'lecc_footer_address'  => array( 'label' => 'Footer address', 'type' => 'text', 'default' => '2536 Stoney Ridge Rd, Avon, OH 44011' ),
+	);
+
+	foreach ( $fields as $id => $f ) {
+		$sanitize = 'sanitize_text_field';
+		if ( 'checkbox' === $f['type'] ) {
+			$sanitize = 'wp_validate_boolean';
+		} elseif ( 'textarea' === $f['type'] ) {
+			$sanitize = 'sanitize_textarea_field';
+		}
+		$wp_customize->add_setting( $id, array(
+			'default'           => $f['default'],
+			'sanitize_callback' => $sanitize,
+			'transport'         => 'refresh',
+		) );
+		$wp_customize->add_control( $id, array(
+			'label'   => $f['label'],
+			'section' => 'lecc_content',
+			'type'    => $f['type'],
+		) );
+	}
+}
+add_action( 'customize_register', 'lecc_child_customize_register' );
+
+/**
  * Announcement bar above the header (matches the live site's free-shipping bar).
+ * Text + visibility are editable in the Customizer (LECC Site Content).
  */
 function lecc_child_announcement_bar() {
-	echo '<div class="lecc-announce"><span>Free shipping on orders over $50. Always.</span></div>';
+	if ( ! lecc_opt( 'lecc_announce_enable', true ) ) {
+		return;
+	}
+	$text = lecc_opt( 'lecc_announce_text', 'Free shipping on orders over $50. Always.' );
+	if ( '' === trim( $text ) ) {
+		return;
+	}
+	echo '<div class="lecc-announce"><span>' . esc_html( $text ) . '</span></div>';
 }
 add_action( 'kadence_before_wrapper', 'lecc_child_announcement_bar' );
 
@@ -66,16 +125,21 @@ function lecc_child_fox8_bar() {
 	if ( ! is_front_page() ) {
 		return;
 	}
+	if ( ! lecc_opt( 'lecc_fox8_enable', true ) ) {
+		return;
+	}
+	$eyebrow = lecc_opt( 'lecc_fox8_eyebrow', 'Featured on Fox 8 New Day Cleveland' );
+	$subtext = lecc_opt( 'lecc_fox8_subtext', "Niccole joined New Day Cleveland on Fox 8, where they spotlighted our Lake Erie clothing. We're grateful for the feature. Shop the looks online or find us at 2536 Stoney Ridge Road in Avon." );
 	?>
 	<div class="lecc-fox8 strip">
 		<div class="strip-inner">
 			<div class="strip-left">
 				<div class="eyebrow">
 					<div class="eyebrow-line"></div>
-					<span class="eyebrow-text">Featured on Fox 8 New Day Cleveland</span>
+					<span class="eyebrow-text"><?php echo esc_html( $eyebrow ); ?></span>
 				</div>
 				<h2 class="headline">Lake Erie Clothing<br><em>on New Day Cleveland.</em></h2>
-				<p class="subtext">Niccole joined New Day Cleveland on Fox 8, where they spotlighted our Lake Erie clothing. We're grateful for the feature. Shop the looks online or find us at 2536 Stoney Ridge Road in Avon.</p>
+				<p class="subtext"><?php echo esc_html( $subtext ); ?></p>
 				<div class="actions">
 					<a class="btn-shop" href="/shop">Shop Now</a>
 					<a class="btn-watch" href="https://fox8.com/on-air/new-day-cleveland/" target="_blank" rel="noopener">
@@ -114,12 +178,17 @@ function lecc_child_footer() {
 		'Privacy policy'    => '/privacy/',
 		'Terms & Conditions'=> '/terms/',
 	);
+	$tagline = lecc_opt( 'lecc_footer_tagline', 'Great Lakes lifestyle apparel designed and sold out of Avon, Ohio. Ships to all 50 states.' );
+	$email   = lecc_opt( 'lecc_footer_email', 'customerservice@lakeerieclothing.com' );
+	$phone   = lecc_opt( 'lecc_footer_phone', '(216) 435-0884' );
+	$address = lecc_opt( 'lecc_footer_address', '2536 Stoney Ridge Rd, Avon, OH 44011' );
+	$tel     = preg_replace( '/[^0-9+]/', '', $phone );
 	?>
 	<div class="lecc-footer">
 		<div class="lecc-footer__inner">
 			<div class="lecc-footer__col lecc-footer__brand">
 				<div class="lecc-footer__logo">Lake Erie Clothing Co.</div>
-				<p>Great Lakes lifestyle apparel designed and sold out of Avon, Ohio. Ships to all 50 states.</p>
+				<p><?php echo esc_html( $tagline ); ?></p>
 			</div>
 			<div class="lecc-footer__col">
 				<h4>Shop</h4>
@@ -140,9 +209,9 @@ function lecc_child_footer() {
 			<div class="lecc-footer__col">
 				<h4>Contact</h4>
 				<ul>
-					<li><a href="mailto:customerservice@lakeerieclothing.com">customerservice@lakeerieclothing.com</a></li>
-					<li>2536 Stoney Ridge Rd, Avon, OH 44011</li>
-					<li><a href="tel:+12164350884">(216) 435-0884</a></li>
+					<li><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></li>
+					<li><?php echo esc_html( $address ); ?></li>
+					<li><a href="tel:<?php echo esc_attr( $tel ); ?>"><?php echo esc_html( $phone ); ?></a></li>
 				</ul>
 			</div>
 		</div>

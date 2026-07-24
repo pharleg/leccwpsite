@@ -36,12 +36,8 @@ function lecc_child_enqueue_assets() {
 		$theme->get( 'Version' )
 	);
 
-	wp_enqueue_style(
-		'lecc-fonts',
-		'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap',
-		array( 'lecc-design-system' ),
-		null
-	);
+	// Brand fonts (Cormorant Garamond + Jost) are loaded by Kadence global
+	// typography now, so no separate font enqueue here.
 
 	// Klaviyo onsite script (renders embedded signup forms + onsite tracking).
 	wp_enqueue_script(

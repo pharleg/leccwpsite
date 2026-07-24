@@ -8,3 +8,8 @@ phase5/build/
 *.rvf
 *.rvf.lock
 ruvector.db
+
+# SSH keys (never commit)
+lecc_id_rsa
+lecc_id_rsa.pub
+*_id_rsa

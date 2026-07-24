@@ -4,11 +4,9 @@
   --lecc-coral: #c96b4a;
   --lecc-teal: #2e6b5e;
 
-  /* Map onto Kadence global palette slots */
-  --global-palette1: var(--lecc-navy);
-  --global-palette2: var(--lecc-teal);
-  --global-palette3: var(--lecc-coral);
-  --global-palette9: var(--lecc-cream);
+  /* Brand colors now live in the Kadence Global Palette (Customizer-editable):
+     palette1=Navy, palette2=Teal, palette3=Coral, palette9=Cream. No CSS
+     override here so the palette is the single source of truth. */
 
   --lecc-font-heading: "Cormorant Garamond", Georgia, serif;
   --lecc-font-body: "Jost", system-ui, sans-serif;

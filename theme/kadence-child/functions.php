@@ -255,3 +255,46 @@ function lecc_child_organization_schema() {
 		. '</script>' . "\n";
 }
 add_action( 'wp_head', 'lecc_child_organization_schema' );
+
+/**
+ * Google Tag Manager container id. All analytics/marketing tags (GA4, etc.)
+ * are managed inside this container, so the site loads only GTM — no separate
+ * gtag — to avoid double-counting. Empty string disables the whole thing.
+ */
+if ( ! defined( 'LECC_GTM_ID' ) ) {
+	define( 'LECC_GTM_ID', 'GTM-WVXBR5QV' );
+}
+
+/**
+ * GTM head script — loaded as early as possible in <head>.
+ */
+function lecc_child_gtm_head() {
+	if ( ! LECC_GTM_ID ) {
+		return;
+	}
+	$id = LECC_GTM_ID;
+	?>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','<?php echo esc_js( $id ); ?>');</script>
+<!-- End Google Tag Manager -->
+	<?php
+}
+add_action( 'wp_head', 'lecc_child_gtm_head', 1 );
+
+/**
+ * GTM <noscript> fallback — immediately after <body> opens.
+ */
+function lecc_child_gtm_body() {
+	if ( ! LECC_GTM_ID ) {
+		return;
+	}
+	$id = rawurlencode( LECC_GTM_ID );
+	echo '<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id='
+		. esc_attr( $id ) . '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
+		. '<!-- End Google Tag Manager (noscript) -->' . "\n";
+}
+add_action( 'wp_body_open', 'lecc_child_gtm_body', 1 );

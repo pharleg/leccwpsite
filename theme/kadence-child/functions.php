@@ -298,3 +298,124 @@ function lecc_child_gtm_body() {
 		. '<!-- End Google Tag Manager (noscript) -->' . "\n";
 }
 add_action( 'wp_body_open', 'lecc_child_gtm_body', 1 );
+
+/**
+ * ---------------------------------------------------------------------------
+ * SEO / AEO enhancements
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Canonical FAQ content. Single source for both the visible block and the
+ * FAQPage schema, so the structured data always matches on-page text
+ * (Google requires visible, matching Q&A).
+ *
+ * @return array<int,array{q:string,a:string}>
+ */
+function lecc_faq_items() {
+	return array(
+		array(
+			'q' => 'Where is Lake Erie Clothing Company located?',
+			'a' => 'We are based in Avon, Ohio, right on the shores of Lake Erie, and we ship across the United States.',
+		),
+		array(
+			'q' => 'Are your products made to order?',
+			'a' => 'Yes. Most of our apparel is printed on demand and made fresh when you order. That keeps waste low and lets us offer more designs, so please allow a little extra time for production.',
+		),
+		array(
+			'q' => 'How long will my order take?',
+			'a' => 'Production usually takes a few business days, then your order ships by standard carrier. See our Shipping Policy for current details.',
+		),
+		array(
+			'q' => 'What sizes do you carry?',
+			'a' => 'Most tees and hoodies come in unisex sizing with a full range of sizes. Each product page lists the sizes available for that item.',
+		),
+		array(
+			'q' => 'What is the Back Bay Club?',
+			'a' => 'It is our free email club for early access to new drops, restocks, and lake life news. You can join right here on the site.',
+		),
+		array(
+			'q' => 'Can you do custom or group orders?',
+			'a' => 'Yes. For team, event, or bulk orders, reach out through our Partner With Us page and we will help.',
+		),
+		array(
+			'q' => 'What is your return policy?',
+			'a' => 'Because items are made to order, please review our Returns and Refund Policy for how we handle defects, damaged items, and order errors.',
+		),
+	);
+}
+
+/**
+ * Visible FAQ block, appended to the homepage output only.
+ * Uses the_content filter so stored page content is never modified.
+ */
+function lecc_faq_append_to_home( $content ) {
+	if ( ! is_front_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$items = lecc_faq_items();
+	$html  = '<section class="lecc-faq" aria-labelledby="lecc-faq-title">';
+	$html .= '<style>.lecc-faq{max-width:820px;margin:3rem auto;padding:0 1rem}.lecc-faq h2{font-family:var(--global-heading-font-family,inherit);text-align:center;margin-bottom:1.5rem}.lecc-faq details{border-bottom:1px solid var(--global-palette7,#e4e4e4);padding:1rem 0}.lecc-faq summary{cursor:pointer;font-weight:600;list-style:none;font-size:1.05rem}.lecc-faq summary::-webkit-details-marker{display:none}.lecc-faq summary::after{content:"+";float:right;color:var(--global-palette2,#2a7f8a)}.lecc-faq details[open] summary::after{content:"\2013"}.lecc-faq p{margin:.75rem 0 0;line-height:1.6;color:var(--global-palette5,#333)}</style>';
+	$html .= '<h2 id="lecc-faq-title">Frequently Asked Questions</h2>';
+	foreach ( $items as $item ) {
+		$html .= '<details><summary>' . esc_html( $item['q'] ) . '</summary><p>' . esc_html( $item['a'] ) . '</p></details>';
+	}
+	$html .= '</section>';
+	return $content . $html;
+}
+add_filter( 'the_content', 'lecc_faq_append_to_home', 20 );
+
+/**
+ * FAQPage JSON-LD on the homepage, matching the visible block above.
+ */
+function lecc_faq_schema() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	$entities = array();
+	foreach ( lecc_faq_items() as $item ) {
+		$entities[] = array(
+			'@type'          => 'Question',
+			'name'           => $item['q'],
+			'acceptedAnswer' => array(
+				'@type' => 'Answer',
+				'text'  => $item['a'],
+			),
+		);
+	}
+	$schema = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => $entities,
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'lecc_faq_schema', 20 );
+
+/**
+ * Clean up Rank Math's Product schema:
+ *  - name: strip the " | Lake Erie Clothing Co." SEO-title suffix so the
+ *    structured product name is the clean product name.
+ *  - brand: guarantee an explicit Brand entity (WooCommerce has no native
+ *    brand set on this store).
+ */
+function lecc_fix_product_jsonld( $data, $jsonld ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	foreach ( $data as $key => $schema ) {
+		if ( empty( $schema['@type'] ) || 'Product' !== $schema['@type'] ) {
+			continue;
+		}
+		if ( ! empty( $schema['name'] ) ) {
+			$data[ $key ]['name'] = preg_replace( '/\s*\|\s*Lake Erie Clothing Co\.\s*$/', '', $schema['name'] );
+		}
+		if ( empty( $schema['brand'] ) ) {
+			$data[ $key ]['brand'] = array( '@type' => 'Brand', 'name' => 'Lake Erie Clothing Co.' );
+		} elseif ( is_array( $schema['brand'] ) && empty( $schema['brand']['name'] ) ) {
+			$data[ $key ]['brand']['name'] = 'Lake Erie Clothing Co.';
+		}
+	}
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'lecc_fix_product_jsonld', 99, 2 );
